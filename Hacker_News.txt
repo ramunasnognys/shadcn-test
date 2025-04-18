@@ -1,0 +1,12 @@
+Top 10 Hacker News Headlines - April 9, 2025
+
+1. GPD Pocket 4 Speaker DSP: Configuring PipeWire so laptop speakers sound better
+2. The Agent2Agent Protocol (A2A)
+3. Ironwood: The first Google TPU for the age of inference
+4. How much do you think it costs to make a pair of Nike shoes in Asia?
+5. DOJ will no longer prosecute cryptocurrency fraud
+6. The chroot Technique – a Swiss army multitool for Linux systems
+7. SpacetimeDB
+8. Visual Reasoning Is Coming Soon
+9. Quality-of-Life in Tetris Games
+10. Show HN: I built an app to generate story relationships using Mermaidjs

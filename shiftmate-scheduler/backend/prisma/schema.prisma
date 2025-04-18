@@ -1,0 +1,80 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL") // Takes value from .env file
+}
+
+model User {
+  id                Int      @id @default(autoincrement())
+  email             String   @unique
+  hashedPassword    String
+  subscriptionStatus String  @default("Free") // e.g., "Free", "Premium"
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  // Relation to Schedule
+  schedule          Schedule? // A user can have one schedule
+
+  // Future: Fields for Stripe integration
+  // stripeCustomerId     String?   @unique
+  // stripeSubscriptionId String?   @unique
+  // stripePriceId        String?
+  // stripeCurrentPeriodEnd DateTime?
+
+  // Future: Fields for Google Calendar Sync
+  // googleRefreshToken   String? // Store encrypted
+  // googleCalendarId     String?
+
+  // Future: Fields for Password Reset
+  // passwordResetToken       String?   @unique
+  // passwordResetTokenExpiry DateTime?
+
+  // Future: Relations for Customizations
+  // overrides        ScheduleOverride[]
+  // personalEvents   PersonalEvent[]
+}
+
+model Schedule {
+  id        Int      @id @default(autoincrement())
+  startDate DateTime // Store as ISO 8601 string or Unix timestamp if preferred, Prisma handles DateTime well
+  workDays  Int
+  restDays  Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relation to User (one-to-one)
+  user      User     @relation(fields: [userId], references: [id])
+  userId    Int      @unique // Each schedule belongs to one user
+}
+
+// Future: Model for Schedule Overrides (Premium Feature)
+// model ScheduleOverride {
+//   id               Int      @id @default(autoincrement())
+//   date             DateTime // The specific date being overridden
+//   overriddenStatus String   // "Work" or "Rest"
+//   createdAt        DateTime @default(now())
+//   updatedAt        DateTime @updatedAt
+//
+//   user             User     @relation(fields: [userId], references: [id])
+//   userId           Int
+//
+//   @@unique([userId, date]) // Ensure only one override per user per date
+// }
+
+// Future: Model for Personal Events (Premium Feature)
+// model PersonalEvent {
+//   id          Int      @id @default(autoincrement())
+//   date        DateTime // The specific date of the event
+//   description String   @db.VarChar(100) // Limit description length
+//   createdAt   DateTime @default(now())
+//   updatedAt   DateTime @updatedAt
+//
+//   user        User     @relation(fields: [userId], references: [id])
+//   userId      Int
+// }

@@ -1,0 +1,345 @@
+{
+  "name": "La Cantera Resort & Spa",
+  "location": {
+    "address": "16641 La Cantera Parkway, San Antonio, TX 78256, USA",
+    "city": "San Antonio",
+    "state": "Texas",
+    "zip": "78256",
+    "country": "USA",
+    "latitude": 29.5995,
+    "longitude": -98.6126,
+    "map_url": "https://www.lacanteraresort.com/resort/location/"
+  },
+  "contact": {
+    "reservations_phone": "844-648-8824",
+    "resort_phone": "844-648-8824",
+    "email": "lcr-reservations@lacanteraresort.com",
+    "website": "https://www.lacanteraresort.com",
+    "social": {
+      "instagram": "https://www.instagram.com/lacanteraresort/",
+      "facebook": "https://www.facebook.com/LaCanteraResort"
+    }
+  },
+  "images": [
+    "https://www.lacanteraresort.com/wp-content/uploads/2024/12/la-cantera-resort.png",
+    "https://www.lacanteraresort.com/wp-content/uploads/2024/12/image-11.png",
+    "https://www.lacanteraresort.com/wp-content/uploads/2024/12/the-villas.png",
+    "https://www.lacanteraresort.com/wp-content/uploads/2024/12/image-3.png",
+    "https://www.lacanteraresort.com/wp-content/uploads/2023/09/brand-1.png",
+    "https://www.lacanteraresort.com/wp-content/uploads/2023/08/header-logo.png",
+    "https://www.lacanteraresort.com/wp-content/uploads/2024/09/s1.webp",
+    "https://www.lacanteraresort.com/wp-content/uploads/2024/09/v1-1.webp",
+    "https://www.lacanteraresort.com/wp-content/uploads/2025/04/Spring_Family_Photo_2025-570x328.jpg",
+    "https://www.lacanteraresort.com/wp-content/uploads/2025/03/Family-Pool-View-1-570x466.jpg",
+    "https://www.lacanteraresort.com/wp-content/uploads/2024/12/JRP_LCR_22_3068-Edit-570x466.jpg",
+    "https://www.lacanteraresort.com/wp-content/uploads/2025/03/Free_is_More_Fun_Summer_2025-570x466.jpg",
+    "https://www.lacanteraresort.com/wp-content/uploads/2025/02/Spring_Home_Page_2025-700x463.jpg",
+    "https://www.lacanteraresort.com/wp-content/uploads/2025/02/Spring_Experiences_2025-700x463.jpg",
+    "https://www.lacanteraresort.com/wp-content/uploads/2025/03/Adult-Pool-Evening-300dpi-700x463.jpg",
+    "https://www.lacanteraresort.com/wp-content/uploads/2025/03/LDV_Glow-700x463.jpg",
+    "https://www.lacanteraresort.com/wp-content/uploads/2025/01/Golf_Membership_2025_Web_Carousel-700x463.jpg",
+    "https://www.lacanteraresort.com/wp-content/uploads/2025/03/Kids-Cabana-700x463.jpg",
+    "https://www.lacanteraresort.com/wp-content/uploads/2025/02/Evenings_at_Topaz_2025-700x463.jpg",
+    "https://www.lacanteraresort.com/wp-content/uploads/2023/09/home-mid.jpg",
+    "https://www.lacanteraresort.com/wp-content/uploads/2023/09/AAA_Four_Diamond_Footer_Logo.jpg",
+    "https://www.lacanteraresort.com/wp-content/uploads/2023/09/Signature_Travel_Footer_Logo.jpg",
+    "https://www.lacanteraresort.com/wp-content/uploads/2025/03/v.jpg",
+    "https://www.lacanteraresort.com/wp-content/uploads/2024/08/benchmark.png"
+  ],
+  "description": "La Cantera Resort & Spa is a luxury resort in San Antonio, Texas, nestled in the Texas Hill Country. The resort features a relaxing spa, award-winning golf courses, five pools, multiple dining options, and a variety of family and adult activities. It is an AAA Four Diamond resort and a Forbes Travel Guide recommended property.",
+  "awards": [
+    "AAA Four Diamond Award",
+    "Forbes Travel Guide Recommended",
+    "Signature Travel Network Member"
+  ],
+  "amenities": [
+    "Five outdoor pools (including family, adult-only, and infinity pools)",
+    "Loma de Vida Spa & Wellness (25,000 sq ft)",
+    "18-hole championship golf course",
+    "Multiple restaurants and bars",
+    "Fitness center",
+    "Tennis courts",
+    "Kids' club and family activities",
+    "Luxury cabana rentals",
+    "Event and meeting venues",
+    "Wedding venues and bridal suites",
+    "Business center with UPS Store",
+    "Complimentary Wi-Fi",
+    "Valet and self-parking",
+    "Pet-friendly accommodations"
+  ],
+  "rooms": {
+    "types": [
+      "Standard Rooms",
+      "Suites",
+      "Adult-Only Floor (Seven)",
+      "Vacation Villas"
+    ],
+    "features": [
+      "Luxury bedding",
+      "Private balconies",
+      "Hill Country views",
+      "In-room dining",
+      "Smart TVs",
+      "Mini-fridge",
+      "Coffee maker",
+      "Spacious bathrooms"
+    ]
+  },
+  "spa": {
+    "name": "Loma de Vida Spa & Wellness",
+    "size_sqft": 25000,
+    "features": [
+      "Himalayan salt saunas",
+      "Herbal steam rooms",
+      "Vitality pools",
+      "Outdoor infinity pool & jacuzzi",
+      "Private treatment rooms",
+      "Couples suites",
+      "Relaxation lounges",
+      "Spa boutique"
+    ],
+    "treatments": [
+      "Massages (Swedish, deep tissue, hot stone, couples)",
+      "Facials (hydrating, anti-aging, custom)",
+      "Body treatments (scrubs, wraps, detox)",
+      "Manicures & pedicures",
+      "Wellness rituals",
+      "CBD treatments",
+      "Yoga & meditation classes"
+    ],
+    "specials": [
+      "Seasonal spa specials",
+      "Spa & wellness memberships",
+      "Gift cards"
+    ],
+    "gallery_url": "https://www.lacanteraresort.com/spa-gallery/"
+  },
+  "dining": [
+    {
+      "name": "Signature Restaurant",
+      "type": "Fine Dining",
+      "description": "MICHELIN Guide restaurant offering contemporary cuisine in a sophisticated setting.",
+      "url": "https://signaturerestaurant.com/"
+    },
+    {
+      "name": "SweetFire Kitchen",
+      "type": "All-Day Dining",
+      "description": "Casual restaurant serving breakfast, lunch, and dinner with Hill Country views."
+    },
+    {
+      "name": "Grille 254",
+      "type": "Sports Bar",
+      "description": "Bar and grill with craft beers, burgers, and TVs for sports viewing."
+    },
+    {
+      "name": "Sire Bar",
+      "type": "Cocktail Bar",
+      "description": "Upscale bar with signature cocktails and small plates."
+    },
+    {
+      "name": "Vista Grille",
+      "type": "Poolside Dining",
+      "description": "Poolside restaurant offering light fare and drinks."
+    }
+  ],
+  "golf": {
+    "course_name": "The Resort Course at La Cantera",
+    "features": [
+      "18-hole championship course",
+      "Hill Country views",
+      "Golf instruction",
+      "Pro shop",
+      "Stay & Play packages",
+      "Golf memberships"
+    ]
+  },
+  "events": {
+    "weddings": {
+      "venues": [
+        "Ballrooms",
+        "Outdoor terraces",
+        "Bridal suites"
+      ],
+      "services": [
+        "Event planning",
+        "Catering",
+        "Decor",
+        "Audio/visual support"
+      ]
+    },
+    "meetings": {
+      "venues": [
+        "Conference rooms",
+        "Boardrooms",
+        "Outdoor event spaces"
+      ],
+      "services": [
+        "Business center",
+        "UPS Store",
+        "Event coordination"
+      ]
+    },
+    "seasonal": [
+      "Spring Savings",
+      "Summer Pool Parties (Evenings at Topaz)",
+      "Golf tournaments",
+      "Holiday events"
+    ]
+  },
+  "memberships": [
+    {
+      "type": "Spa & Wellness Membership",
+      "benefits": [
+        "Unlimited spa access",
+        "Exclusive member events",
+        "Discounts on treatments and retail"
+      ]
+    },
+    {
+      "type": "Golf Membership",
+      "benefits": [
+        "Unlimited golf",
+        "Priority tee times",
+        "Member tournaments",
+        "Discounts at pro shop"
+      ]
+    }
+  ],
+  "offers": [
+    {
+      "name": "Spring Savings",
+      "description": "15% off a 2-night escape, 18% off a 3-night stay."
+    },
+    {
+      "name": "Texas Resident Offer",
+      "description": "Exclusive discounted rates for Texas residents."
+    },
+    {
+      "name": "Stay & Play Hill Country Golf",
+      "description": "Golf, accommodations, daily breakfast, and a signature cap."
+    },
+    {
+      "name": "Free is More Fun! Summer Offer",
+      "description": "Stay 2 nights and get your 3rd night free."
+    }
+  ],
+  "reviews": [
+    {
+      "source": "Tripadvisor",
+      "rating": 4.0,
+      "review_count": 7128,
+      "url": "https://www.tripadvisor.com/Hotel_Review-g60956-d108571-Reviews-La_Cantera_Resort_Spa-San_Antonio_Texas.html",
+      "highlights": [
+        "Beautiful property and grounds",
+        "Excellent pools and spa",
+        "Attentive staff",
+        "Great for families and couples",
+        "Some comments on room updates needed"
+      ]
+    },
+    {
+      "source": "U.S. News Travel",
+      "rating": 4.5,
+      "url": "https://travel.usnews.com/hotels/review-la_cantera_resort_spa-san_antonio-texas-19301/",
+      "highlights": [
+        "550-acre property",
+        "18-hole golf course",
+        "Multiple restaurants",
+        "Family-friendly amenities"
+      ]
+    },
+    {
+      "source": "Expedia",
+      "rating": 4.5,
+      "url": "https://www.expedia.com/San-Antonio-Hotels-La-Cantera-Resort-Spa.h284306.Hotel-Information",
+      "highlights": [
+        "5 outdoor pools",
+        "Full-service spa",
+        "Helpful staff",
+        "Close to Six Flags Fiesta Texas"
+      ]
+    },
+    {
+      "source": "Hotels.com",
+      "rating": 9.2,
+      "url": "https://www.hotels.com/ho148520/la-cantera-resort-spa-san-antonio-united-states-of-america/",
+      "highlights": [
+        "Amazing spa and pools",
+        "Great location",
+        "Free Wi-Fi",
+        "Multiple dining options"
+      ]
+    },
+    {
+      "source": "Condé Nast Traveler",
+      "rating": 4.5,
+      "url": "https://www.cntraveler.com/hotels/united-states/san-antonio/westin-la-cantera-hill-country-resort-san-antonio",
+      "highlights": [
+        "Expert advice and tips",
+        "Traveler reviews",
+        "Award-winning property"
+      ]
+    }
+  ],
+  "pricing": {
+    "average_nightly_rate_usd": 274,
+    "range_usd": "250-600",
+    "seasonal_variation": "Higher rates during holidays and peak seasons",
+    "special_offers": [
+      "Spring Savings",
+      "Texas Resident Offer",
+      "Stay & Play Golf",
+      "Free Night Summer Offer"
+    ]
+  },
+  "accessibility": {
+    "ADA_compliant": true,
+    "accessible_rooms": true,
+    "accessible_pools": true,
+    "accessible_dining": true,
+    "accessibility_statement_url": "https://www.lacanteraresort.com/ada-compliance/"
+  },
+  "pet_policy": {
+    "pet_friendly": true,
+    "details": "Pets allowed in select rooms. Additional fees may apply."
+  },
+  "transportation": {
+    "parking": [
+      "Valet parking",
+      "Self-parking"
+    ],
+    "shuttle_service": "Available to local attractions and shopping centers"
+  },
+  "nearby_attractions": [
+    "Six Flags Fiesta Texas",
+    "The Shops at La Cantera",
+    "The Rim Shopping Center",
+    "San Antonio River Walk",
+    "Hill Country wineries"
+  ],
+  "sustainability": {
+    "initiatives": [
+      "Energy-efficient lighting",
+      "Water conservation programs",
+      "Recycling and waste reduction",
+      "Eco-friendly amenities"
+    ]
+  },
+  "press_mentions": [
+    {
+      "source": "Condé Nast Traveler",
+      "url": "https://www.cntraveler.com/hotels/united-states/san-antonio/westin-la-cantera-hill-country-resort-san-antonio"
+    },
+    {
+      "source": "U.S. News Travel",
+      "url": "https://travel.usnews.com/hotels/review-la_cantera_resort_spa-san_antonio-texas-19301/"
+    }
+  ],
+  "gallery_url": "https://www.lacanteraresort.com/gallery/",
+  "spa_url": "https://www.lacanteraresort.com/loma-de-vida-spa/",
+  "golf_url": "https://www.lacanteraresort.com/golf-2/",
+  "offers_url": "https://www.lacanteraresort.com/offers-new/",
+  "booking_url": "https://www.lacanteraresort.com/#/booking/step-1",
+  "last_updated": "2025-04-13T06:24:49Z"
+}

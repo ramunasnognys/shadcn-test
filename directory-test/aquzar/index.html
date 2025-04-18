@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Developers Digest</title>
+<style>
+body {
+  margin: 0;
+  font-family: monospace, sans-serif;
+  background: #fff;
+  color: #000;
+}
+header, footer {
+  background: #000;
+  color: #fff;
+  padding: 20px;
+  display: flex;
+  justify-content: space-around;
+  font-weight: bold;
+}
+header a, footer a {
+  color: #fff;
+  text-decoration: none;
+  margin: 0 10px;
+}
+main {
+  padding: 40px 20px;
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.card {
+  flex: 1 1 30%;
+  min-width: 200px;
+  padding: 20px;
+  border: 3px solid #000;
+  font-size: 1.5em;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+.card:hover {
+  transform: scale(1.05);
+}
+.games { background: #ff595e; }
+.chatbot { background: #1982c4; }
+.ai { background: #8ac926; }
+.hero {
+  padding: 100px 20px;
+  text-align: center;
+  font-size: 3em;
+  font-weight: bold;
+  border: 3px solid #000;
+  margin: 40px 0;
+}
+</style>
+</head>
+<body>
+<header>
+  <a href="#">Home</a>
+  <a href="#">Blog</a>
+  <a href="#">About</a>
+  <a href="#">Contact</a>
+</header>
+
+<div class="hero">Welcome to Developers Digest</div>
+
+<main>
+  <a href="games.html" class="card games">Games</a>
+  <a href="chatbot.html" class="card chatbot">Chat Bot</a>
+  <a href="ai.html" class="card ai">AI Image Generator</a>
+</main>
+
+<footer>
+  <a href="#">Privacy</a>
+  <a href="#">Terms</a>
+  <a href="#">Sitemap</a>
+  <a href="#">Help</a>
+</footer>
+</body>
+</html>

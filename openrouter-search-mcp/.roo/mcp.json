@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "openrouter-search": {
+      "command": "node",
+      "args": [
+        "/Users/ramunasnognys/Developer/openrouter-search-mcp/build/index.js"
+      ],
+      "env": {
+        "OPENROUTER_API_KEY": "YOUR_OPENROUTER_API_KEY_HERE"
+      },
+      "disabled": false,
+      "alwaysAllow": ["web_search"]
+    }
+  }
+}
