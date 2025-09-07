@@ -1,0 +1,242 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.625rem;
+  /* Nautical Theme Colors */
+  --background: #f8fafc; /* Light gray background */
+  --foreground: #0f172a; /* Dark slate text */
+  --card: #ffffff; /* White cards */
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: #1e40af; /* Deep ocean blue */
+  --primary-foreground: #ffffff;
+  --secondary: #475569; /* Slate gray */
+  --secondary-foreground: #ffffff;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b; /* Slate gray text */
+  --accent: #0d9488; /* Teal accent */
+  --accent-foreground: #ffffff;
+  --destructive: #dc2626; /* Red for destructive actions */
+  --border: #e2e8f0; /* Light gray border */
+  --input: #f1f5f9;
+  --ring: #1e40af; /* Blue focus ring */
+  /* Chart colors - nautical themed */
+  --chart-1: #1e40af; /* Deep ocean blue */
+  --chart-2: #059669; /* Green for home time */
+  --chart-3: #0d9488; /* Teal */
+  --chart-4: #7c3aed; /* Purple */
+  --chart-5: #dc2626; /* Red */
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0f172a;
+  --sidebar-primary: #1e40af;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f1f5f9;
+  --sidebar-accent-foreground: #0f172a;
+  --sidebar-border: #e2e8f0;
+  --sidebar-ring: #1e40af;
+}
+
+.dark {
+  /* Dark Nautical Theme */
+  --background: #0f172a; /* Dark slate */
+  --foreground: #f8fafc; /* Light text */
+  --card: #1e293b; /* Dark slate card */
+  --card-foreground: #f8fafc;
+  --popover: #1e293b;
+  --popover-foreground: #f8fafc;
+  --primary: #3b82f6; /* Brighter blue for dark mode */
+  --primary-foreground: #0f172a;
+  --secondary: #475569; /* Keep slate gray */
+  --secondary-foreground: #f8fafc;
+  --muted: #334155;
+  --muted-foreground: #94a3b8; /* Light slate gray */
+  --accent: #0f766e; /* Darker teal for dark mode */
+  --accent-foreground: #f8fafc;
+  --destructive: #ef4444; /* Brighter red for visibility */
+  --border: #334155;
+  --input: #334155;
+  --ring: #3b82f6;
+  /* Dark chart colors */
+  --chart-1: #3b82f6; /* Bright blue */
+  --chart-2: #10b981; /* Bright green */
+  --chart-3: #14b8a6; /* Bright teal */
+  --chart-4: #8b5cf6; /* Purple */
+  --chart-5: #ef4444; /* Red */
+  --sidebar: #1e293b;
+  --sidebar-foreground: #f8fafc;
+  --sidebar-primary: #3b82f6;
+  --sidebar-primary-foreground: #0f172a;
+  --sidebar-accent: #334155;
+  --sidebar-accent-foreground: #f8fafc;
+  --sidebar-border: #334155;
+  --sidebar-ring: #3b82f6;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* OffshoreMATE Custom Styles */
+@layer utilities {
+  /* Nautical gradient backgrounds */
+  .bg-nautical-gradient {
+    background: linear-gradient(135deg, #1e40af 0%, #0d9488 100%);
+  }
+  
+  .bg-rig-gradient {
+    background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+  }
+  
+  .bg-home-gradient {
+    background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+  }
+  
+  /* Wave animation for backgrounds */
+  .wave-animation {
+    background: linear-gradient(-45deg, #1e40af, #3b82f6, #0d9488, #14b8a6);
+    background-size: 400% 400%;
+    animation: gradient-wave 15s ease infinite;
+  }
+  
+  @keyframes gradient-wave {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+  
+  /* Floating animation for elements */
+  .float-animation {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  
+  /* Pulse animation for current status indicators */
+  .status-pulse {
+    animation: status-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  @keyframes status-pulse {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.8;
+      transform: scale(1.05);
+    }
+  }
+  
+  /* Glass morphism effect */
+  .glass-effect {
+    backdrop-filter: blur(16px) saturate(180%);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  
+  .glass-effect-dark {
+    backdrop-filter: blur(16px) saturate(180%);
+    background: rgba(30, 41, 59, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  /* Rotation status colors */
+  .on-rig {
+    @apply bg-blue-100 border-blue-300 text-blue-800 dark:bg-blue-900/30 dark:border-blue-700 dark:text-blue-300;
+  }
+  
+  .at-home {
+    @apply bg-green-100 border-green-300 text-green-800 dark:bg-green-900/30 dark:border-green-700 dark:text-green-300;
+  }
+  
+  /* Smooth scrolling for timeline */
+  .timeline-container {
+    scroll-behavior: smooth;
+  }
+  
+  /* Custom scrollbar for webkit browsers */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.5);
+    border-radius: 3px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(148, 163, 184, 0.7);
+  }
+  
+  /* Hide scrollbar for Firefox */
+  .custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.5) transparent;
+  }
+}
