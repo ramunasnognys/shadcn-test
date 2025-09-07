@@ -1,0 +1,22 @@
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "openrouter-key",
+      "description": "OpenRouter API Key",
+      "password": true
+    }
+  ],
+  "servers": {
+    "openrouter-search": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "/Users/ramunasnognys/Developer/openrouter-search-mcp/build/index.js"
+      ],
+      "env": {
+        "OPENROUTER_API_KEY": "${input:openrouter-key}"
+      }
+    }
+  }
+}

@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tool Rental Manager</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Tool Rental Manager</h1>
+            <nav>
+                <button id="navDashboard" class="nav-btn active">Dashboard</button>
+                <button id="navTools" class="nav-btn">Tools</button>
+                <button id="navCustomers" class="nav-btn">Customers</button>
+                <button id="navRentals" class="nav-btn">Rentals</button>
+                <button id="navReports" class="nav-btn">Reports</button>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="page active">
+                <h2>Dashboard</h2>
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <h3>Available Tools</h3>
+                        <p id="availableToolsCount">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Rented Tools</h3>
+                        <p id="rentedToolsCount">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Active Rentals</h3>
+                        <p id="activeRentalsCount">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Upcoming Returns</h3>
+                        <p id="upcomingReturnsCount">0</p>
+                    </div>
+                </div>
+                
+                <div class="quick-actions">
+                    <h3>Quick Actions</h3>
+                    <button id="quickCheckout" class="action-btn">Check Out Tool</button>
+                    <button id="quickCheckin" class="action-btn">Check In Tool</button>
+                </div>
+
+                <div class="recent-activity">
+                    <h3>Recent Activity</h3>
+                    <table id="recentActivityTable">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Tool</th>
+                                <th>Customer</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentActivityBody">
+                            <!-- Activity entries will be added here dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Tools Section -->
+            <section id="tools" class="page">
+                <h2>Tools Inventory</h2>
+                <div class="action-bar">
+                    <button id="addToolBtn" class="primary-btn">Add New Tool</button>
+                    <input type="text" id="toolSearch" placeholder="Search tools...">
+                </div>
+                <table id="toolsTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Category</th>
+                            <th>Status</th>
+                            <th>Daily Rate ($)</th>
+                            <th>Purchased Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="toolsTableBody">
+                        <!-- Tool entries will be added here dynamically -->
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Customers Section -->
+            <section id="customers" class="page">
+                <h2>Customers</h2>
+                <div class="action-bar">
+                    <button id="addCustomerBtn" class="primary-btn">Add New Customer</button>
+                    <input type="text" id="customerSearch" placeholder="Search customers...">
+                </div>
+                <table id="customersTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Phone</th>
+                            <th>Email</th>
+                            <th>Address</th>
+                            <th>Current Rentals</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="customersTableBody">
+                        <!-- Customer entries will be added here dynamically -->
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Rentals Section -->
+            <section id="rentals" class="page">
+                <h2>Rentals</h2>
+                <div class="action-bar">
+                    <button id="newRentalBtn" class="primary-btn">New Rental</button>
+                    <select id="rentalFilter">
+                        <option value="all">All Rentals</option>
+                        <option value="active">Active Only</option>
+                        <option value="returned">Returned Only</option>
+                    </select>
+                    <input type="text" id="rentalSearch" placeholder="Search rentals...">
+                </div>
+                <table id="rentalsTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Tool</th>
+                            <th>Customer</th>
+                            <th>Checkout Date</th>
+                            <th>Expected Return</th>
+                            <th>Actual Return</th>
+                            <th>Status</th>
+                            <th>Total Fee ($)</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rentalsTableBody">
+                        <!-- Rental entries will be added here dynamically -->
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Reports Section -->
+            <section id="reports" class="page">
+                <h2>Reports</h2>
+                <div class="report-controls">
+                    <div class="report-type">
+                        <label for="reportType">Report Type:</label>
+                        <select id="reportType">
+                            <option value="revenue">Revenue Report</option>
+                            <option value="tools">Tool Usage Report</option>
+                            <option value="customers">Customer Activity Report</option>
+                            <option value="tax">Tax Summary</option>
+                        </select>
+                    </div>
+                    <div class="date-range">
+                        <label for="startDate">Start Date:</label>
+                        <input type="date" id="startDate">
+                        <label for="endDate">End Date:</label>
+                        <input type="date" id="endDate">
+                    </div>
+                    <button id="generateReportBtn" class="primary-btn">Generate Report</button>
+                    <button id="exportReportBtn" class="secondary-btn">Export CSV</button>
+                </div>
+                <div id="reportResults">
+                    <!-- Report content will be displayed here -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Modals -->
+        <!-- Tool Modal -->
+        <div id="toolModal" class="modal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <h2 id="toolModalTitle">Add New Tool</h2>
+                <form id="toolForm">
+                    <input type="hidden" id="toolId">
+                    <div class="form-group">
+                        <label for="toolName">Tool Name:</label>
+                        <input type="text" id="toolName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="toolCategory">Category:</label>
+                        <select id="toolCategory">
+                            <option value="Power Tools">Power Tools</option>
+                            <option value="Hand Tools">Hand Tools</option>
+                            <option value="Plumbing">Plumbing</option>
+                            <option value="Electrical">Electrical</option>
+                            <option value="Garden">Garden</option>
+                            <option value="Construction">Construction</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="toolRate">Daily Rental Rate ($):</label>
+                        <input type="number" id="toolRate" min="0" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="toolPurchaseDate">Purchase Date:</label>
+                        <input type="date" id="toolPurchaseDate">
+                    </div>
+                    <div class="form-group">
+                        <label for="toolPurchasePrice">Purchase Price ($):</label>
+                        <input type="number" id="toolPurchasePrice" min="0" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label for="toolNotes">Notes:</label>
+                        <textarea id="toolNotes"></textarea>
+                    </div>
+                    <div class="form-buttons">
+                        <button type="submit" class="primary-btn">Save</button>
+                        <button type="button" class="secondary-btn cancel-btn">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Customer Modal -->
+        <div id="customerModal" class="modal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <h2 id="customerModalTitle">Add New Customer</h2>
+                <form id="customerForm">
+                    <input type="hidden" id="customerId">
+                    <div class="form-group">
+                        <label for="customerName">Name:</label>
+                        <input type="text" id="customerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerPhone">Phone:</label>
+                        <input type="tel" id="customerPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerEmail">Email:</label>
+                        <input type="email" id="customerEmail">
+                    </div>
+                    <div class="form-group">
+                        <label for="customerAddress">Address:</label>
+                        <textarea id="customerAddress"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerID">ID Type & Number (License/ID):</label>
+                        <input type="text" id="customerID">
+                    </div>
+                    <div class="form-group">
+                        <label for="customerNotes">Notes:</label>
+                        <textarea id="customerNotes"></textarea>
+                    </div>
+                    <div class="form-buttons">
+                        <button type="submit" class="primary-btn">Save</button>
+                        <button type="button" class="secondary-btn cancel-btn">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Rental Modal -->
+        <div id="rentalModal" class="modal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <h2 id="rentalModalTitle">New Rental</h2>
+                <form id="rentalForm">
+                    <input type="hidden" id="rentalId">
+                    <div class="form-group">
+                        <label for="rentalCustomer">Customer:</label>
+                        <select id="rentalCustomer" required>
+                            <option value="">Select Customer</option>
+                            <!-- Customer options will be added dynamically -->
+                        </select>
+                        <button type="button" id="quickAddCustomer" class="link-btn">+ Add New</button>
+                    </div>
+                    <div class="form-group">
+                        <label for="rentalTool">Tool:</label>
+                        <select id="rentalTool" required>
+                            <option value="">Select Tool</option>
+                            <!-- Tool options will be added dynamically -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="checkoutDate">Checkout Date:</label>
+                        <input type="date" id="checkoutDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="expectedReturnDate">Expected Return Date:</label>
+                        <input type="date" id="expectedReturnDate" required>
+                    </div>
+                    <div class="form-group rental-fee">
+                        <label for="dailyRate">Daily Rate ($):</label>
+                        <input type="number" id="dailyRate" readonly>
+                    </div>
+                    <div class="form-group rental-fee">
+                        <label for="estimatedFee">Estimated Total Fee ($):</label>
+                        <input type="number" id="estimatedFee" readonly>
+                    </div>
+                    <div class="form-group rental-fee">
+                        <label for="depositAmount">Deposit Amount ($):</label>
+                        <input type="number" id="depositAmount" min="0" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label for="rentalNotes">Notes:</label>
+                        <textarea id="rentalNotes"></textarea>
+                    </div>
+                    <div class="form-buttons">
+                        <button type="submit" class="primary-btn">Complete Checkout</button>
+                        <button type="button" class="secondary-btn cancel-btn">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Return Modal -->
+        <div id="returnModal" class="modal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <h2>Return Tool</h2>
+                <form id="returnForm">
+                    <input type="hidden" id="returnRentalId">
+                    <div class="form-group">
+                        <label for="returnToolInfo">Tool:</label>
+                        <input type="text" id="returnToolInfo" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="returnCustomerInfo">Customer:</label>
+                        <input type="text" id="returnCustomerInfo" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="returnCheckoutDate">Checkout Date:</label>
+                        <input type="text" id="returnCheckoutDate" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="returnExpectedDate">Expected Return Date:</label>
+                        <input type="text" id="returnExpectedDate" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="actualReturnDate">Actual Return Date:</label>
+                        <input type="date" id="actualReturnDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="toolCondition">Tool Condition:</label>
+                        <select id="toolCondition">
+                            <option value="Good">Good - Same as when rented</option>
+                            <option value="Minor Damage">Minor Damage - Still functional</option>
+                            <option value="Major Damage">Major Damage - Needs repair</option>
+                            <option value="Lost">Lost/Not Returned</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="additionalFees">Additional Fees ($):</label>
+                        <input type="number" id="additionalFees" min="0" step="0.01" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="feeNotes">Fee Notes:</label>
+                        <textarea id="feeNotes"></textarea>
+                    </div>
+                    <div class="form-group rental-fee">
+                        <label for="originalEstimate">Original Estimate ($):</label>
+                        <input type="number" id="originalEstimate" readonly>
+                    </div>
+                    <div class="form-group rental-fee">
+                        <label for="finalFee">Final Fee ($):</label>
+                        <input type="number" id="finalFee" readonly>
+                    </div>
+                    <div class="form-buttons">
+                        <button type="submit" class="primary-btn">Complete Return</button>
+                        <button type="button" class="secondary-btn cancel-btn">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Quick Checkout Modal -->
+        <div id="quickCheckoutModal" class="modal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <h2>Quick Checkout</h2>
+                <div class="quick-selection">
+                    <div class="form-group">
+                        <label for="qcToolId">Tool:</label>
+                        <select id="qcToolId" required>
+                            <option value="">Select Tool</option>
+                            <!-- Available tools will be populated here -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="qcCustomerId">Customer:</label>
+                        <select id="qcCustomerId" required>
+                            <option value="">Select Customer</option>
+                            <!-- Customers will be populated here -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="qcReturnDate">Expected Return Date:</label>
+                        <input type="date" id="qcReturnDate" required>
+                    </div>
+                </div>
+                <div class="form-buttons">
+                    <button id="completeQuickCheckout" class="primary-btn">Complete Checkout</button>
+                    <button class="secondary-btn cancel-btn">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Checkin Modal -->
+        <div id="quickCheckinModal" class="modal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <h2>Quick Checkin</h2>
+                <div class="quick-selection">
+                    <div class="form-group">
+                        <label for="qiRentalId">Active Rental:</label>
+                        <select id="qiRentalId" required>
+                            <option value="">Select Active Rental</option>
+                            <!-- Active rentals will be populated here -->
+                        </select>
+                    </div>
+                    <div class="rental-details">
+                        <p><strong>Tool:</strong> <span id="qiToolName"></span></p>
+                        <p><strong>Customer:</strong> <span id="qiCustomerName"></span></p>
+                        <p><strong>Expected Return:</strong> <span id="qiExpectedReturn"></span></p>
+                    </div>
+                </div>
+                <div class="form-buttons">
+                    <button id="completeQuickCheckin" class="primary-btn">Complete Return</button>
+                    <button class="secondary-btn cancel-btn">Cancel</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Backup/Restore Modal -->
+        <div id="backupModal" class="modal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <h2>Data Backup/Restore</h2>
+                <div class="backup-options">
+                    <div class="backup-section">
+                        <h3>Backup Data</h3>
+                        <p>Download your data as CSV files for safekeeping.</p>
+                        <div class="backup-buttons">
+                            <button id="backupTools" class="secondary-btn">Backup Tools</button>
+                            <button id="backupCustomers" class="secondary-btn">Backup Customers</button>
+                            <button id="backupRentals" class="secondary-btn">Backup Rentals</button>
+                            <button id="backupAll" class="primary-btn">Backup All Data</button>
+                        </div>
+                    </div>
+                    <div class="restore-section">
+                        <h3>Restore Data</h3>
+                        <p>Restore from previously saved CSV files.</p>
+                        <p class="warning">Warning: Restoring data will replace your current data!</p>
+                        <div class="restore-options">
+                            <div class="form-group">
+                                <label for="restoreFile">Select CSV file:</label>
+                                <input type="file" id="restoreFile" accept=".csv">
+                            </div>
+                            <div class="form-group">
+                                <label for="restoreType">Data Type:</label>
+                                <select id="restoreType">
+                                    <option value="tools">Tools</option>
+                                    <option value="customers">Customers</option>
+                                    <option value="rentals">Rentals</option>
+                                </select>
+                            </div>
+                            <button id="restoreData" class="primary-btn">Restore Data</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <button id="backupButton" class="footer-btn">Backup/Restore Data</button>
+        <p>&copy; <span id="currentYear"></span> Tool Rental Manager</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

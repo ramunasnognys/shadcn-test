@@ -1,0 +1,31 @@
+name: CI Pipeline
+
+on: [push, pull_request]
+
+jobs:
+  lint-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4 # Use v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4 # Use v4
+        with:
+          node-version: '20' # Use a recent LTS version
+          cache: 'npm' # Enable npm caching
+
+      - name: Install Frontend Dependencies
+        run: cd frontend && npm ci
+
+      - name: Run Frontend Linter
+        run: cd frontend && npm run lint # Assumes lint script exists
+
+      - name: Run Frontend Build
+        run: cd frontend && npm run build # Assumes build script exists
+
+      - name: Install Backend Dependencies
+        run: cd backend && npm ci
+
+      - name: Run Backend Linter
+        run: cd backend && npm run lint # Assumes lint script exists

@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Directory Niche Analysis</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        h1, h2, h3 {
+            color: #2c3e50;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .filters {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+            cursor: pointer;
+        }
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        .highlight {
+            background-color: #e7f3e8;
+        }
+        .score-5 { background-color: #c8e6c9; }
+        .score-4 { background-color: #dcedc8; }
+        .score-3 { background-color: #f0f4c3; }
+        .score-2 { background-color: #ffecb3; }
+        .score-1 { background-color: #ffccbc; }
+        select, input {
+            padding: 8px;
+            margin-right: 10px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+        }
+        button {
+            padding: 8px 15px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .summary {
+            margin-bottom: 30px;
+        }
+        .summary-box {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Directory Niche Analysis</h1>
+        
+        <div class="summary">
+            <h2>Top 10 Niches by Potential</h2>
+            <div class="summary-box">
+                <p>These niches have the highest potential based on high traffic and low competition:</p>
+                <ol id="top-niches">
+                    <!-- Will be filled by JavaScript -->
+                </ol>
+            </div>
+        </div>
+        
+        <div class="filters">
+            <h3>Filter Niches</h3>
+            <div>
+                <label for="category-filter">Category:</label>
+                <select id="category-filter">
+                    <option value="all">All Categories</option>
+                    <!-- Will be filled by JavaScript -->
+                </select>
+                
+                <label for="traffic-filter">Traffic Potential:</label>
+                <select id="traffic-filter">
+                    <option value="all">All</option>
+                    <option value="High">High</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Low">Low</option>
+                </select>
+                
+                <label for="competition-filter">Competition:</label>
+                <select id="competition-filter">
+                    <option value="all">All</option>
+                    <option value="Very Low">Very Low</option>
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                </select>
+                
+                <label for="search">Search:</label>
+                <input type="text" id="search" placeholder="Search niches...">
+                
+                <button id="reset-filters">Reset Filters</button>
+            </div>
+        </div>
+        
+        <table id="niches-table">
+            <thead>
+                <tr>
+                    <th onclick="sortTable(0)">Category</th>
+                    <th onclick="sortTable(1)">Niche</th>
+                    <th onclick="sortTable(2)">Traffic Potential</th>
+                    <th onclick="sortTable(3)">Competition</th>
+                    <th onclick="sortTable(4)">Potential Score</th>
+                    <th>Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Will be filled by JavaScript -->
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        // Data from Python
+        const nichesData = [{"Category":"Health & Wellness","Niche":"Cold Plunge Facilities","Traffic Potential":"High","Competition":"Low","Notes":"Trending biohacking practice with celebrity endorsements","Traffic Score":3,"Competition Score":2,"Potential Score":5},{"Category":"Food & Beverage","Niche":"Mead Producers","Traffic Potential":"Medium","Competition":"Very Low","Notes":"Ancient beverage with growing craft appeal","Traffic Score":2,"Competition Score":3,"Potential Score":5},{"Category":"Recreation & Leisure","Niche":"Disc Golf Courses","Traffic Potential":"High","Competition":"Low","Notes":"Rapidly growing sport with dedicated players","Traffic Score":3,"Competition Score":2,"Potential Score":5},{"Category":"Food & Beverage","Niche":"Sourdough Bakeries","Traffic Potential":"High","Competition":"Low","Notes":"Exploded in popularity during pandemic","Traffic Score":3,"Competition Score":2,"Potential Score":5},{"Category":"Recreation & Leisure","Niche":"Axe Throwing Venues","Traffic Potential":"High","Competition":"Low","Notes":"Trending activity for groups and events","Traffic Score":3,"Competition Score":2,"Potential Score":5},{"Category":"Specialized Retail","Niche":"Zero Waste Stores","Traffic Potential":"High","Competition":"Low","Notes":"Growing sustainability movement","Traffic Score":3,"Competition Score":2,"Potential Score":5},{"Category":"Business & Professional","Niche":"Medical Coworking Spaces","Traffic Potential":"Medium","Competition":"Very Low","Notes":"Niche real estate for healthcare professionals","Traffic Score":2,"Competition Score":3,"Potential Score":5},{"Category":"Business & Professional","Niche":"Sustainable Packaging Suppliers","Traffic Potential":"High","Competition":"Low","Notes":"Growing need as businesses go green","Traffic Score":3,"Competition Score":2,"Potential Score":5},{"Category":"Home & Lifestyle","Niche":"Tiny House Builders","Traffic Potential":"High","Competition":"Low","Notes":"Alternative housing with passionate community","Traffic Score":3,"Competition Score":2,"Potential Score":5},{"Category":"Education & Learning","Niche":"Foraging Instructors","Traffic Potential":"Medium","Competition":"Very Low","Notes":"Niche outdoor education with growing interest","Traffic Score":2,"Competition Score":3,"Potential Score":5},{"Category":"Technology","Niche":"Biohacking Supply Stores","Traffic Potential":"Medium","Competition":"Very Low","Notes":"Emerging trend with dedicated early adopters","Traffic Score":2,"Competition Score":3,"Potential Score":5},{"Category":"Food & Beverage","Niche":"Specialty Coffee Roasters","Traffic Potential":"High","Competition":"Medium","Notes":"Strong enthusiast community with local focus","Traffic Score":3,"Competition Score":1,"Potential Score":4},{"Category":"Food & Beverage","Niche":"Kombucha Breweries","Traffic Potential":"Medium","Competition":"Low","Notes":"Growing health trend with local producers","Traffic Score":2,"Competition Score":2,"Potential Score":4},{"Category":"Health & Wellness","Niche":"Sensory Deprivation Tanks","Traffic Potential":"Medium","Competition":"Low","Notes":"Growing wellness trend with dedicated enthusiasts","Traffic Score":2,"Competition Score":2,"Potential Score":4},{"Category":"Food & Beverage","Niche":"Artisanal Cheese Shops","Traffic Potential":"High","Competition":"Medium","Notes":"Specialty food with passionate consumer base","Traffic Score":3,"Competition Score":1,"Potential Score":4},{"Category":"Health & Wellness","Niche":"Flotation Therapy Centers","Traffic Potential":"Medium","Competition":"Low","Notes":"Niche wellness service with dedicated following","Traffic Score":2,"Competition Score":2,"Potential Score":4},{"Category":"Health & Wellness","Niche":"Sound Healing Centers","Traffic Potential":"Medium","Competition":"Low","Notes":"Alternative therapy gaining mainstream attention","Traffic Score":2,"Competition Score":2,"Potential Score":4},{"Category":"Health & Wellness","Niche":"Specialized Massage Therapists","Traffic Potential":"High","Competition":"Medium","Notes":"People search for specific techniques like Thai, Sports, etc.","Traffic Score":3,"Competition Score":1,"Potential Score":4},{"Category":"Education & Learning","Niche":"Language Immersion Programs","Traffic Potential":"Medium","Competition":"Low","Notes":"High-value educational service","Traffic Score":2,"Competition Score":2,"Potential Score":4},{"Category":"Education & Learning","Niche":"Pottery Studios with Classes","Traffic Potential":"Medium","Competition":"Low","Notes":"Creative hobby with growing interest","Traffic Score":2,"Competition Score":2,"Potential Score":4},{"Category":"Education & Learning","Niche":"Coding Bootcamps","Traffic Potential":"High","Competition":"Medium","Notes":"High-value searches from career changers","Traffic Score":3,"Competition Score":1,"Potential Score":4},{"Category":"Recreation & Leisure","Niche":"Board Game Cafes","Traffic Potential":"Medium","Competition":"Low","Notes":"Social venues with loyal customer base","Traffic Score":2,"Competition Score":2,"Potential Score":4},{"Category":"Recreation & Leisure","Niche":"Escape Rooms","Traffic Potential":"High","Competition":"Medium","Notes":"Popular activity with constant new venues","Traffic Score":3,"Competition Score":1,"Potential Score":4},{"Category":"Recreation & Leisure","Niche":"Bouldering Gyms","Traffic Potential":"Medium","Competition":"Low","Notes":"Growing subset of climbing with dedicated community","Traffic Score":2,"Competition Score":2,"Potential Score":4},{"Category":"Home & Lifestyle","Niche":"Smart Home Installers","Traffic Potential":"High","Competition":"Medium","Notes":"Growing tech category with service needs","Traffic Score":3,"Competition Score":1,"Potential Score":4},{"Category":"Home & Lifestyle","Niche":"Vintage Furniture Restorers","Traffic Potential":"Medium","Competition":"Low","Notes":"Specialized service with sustainability appeal","Traffic Score":2,"Competition Score":2,"Potential Score":4},{"Category":"Business & Professional","Niche":"Drone Photography Services","Traffic Potential":"High","Competition":"Medium","Notes":"Specialized service for real estate and events","Traffic Score":3,"Competition Score":1,"Potential Score":4},{"Category":"Home & Lifestyle","Niche":"Houseplant Specialty Shops","Traffic Potential":"High","Competition":"Medium","Notes":"Booming hobby with dedicated enthusiasts","Traffic Score":3,"Competition Score":1,"Potential Score":4},{"Category":"Business & Professional","Niche":"Voice Over Artists","Traffic Potential":"High","Competition":"Medium","Notes":"Specialized talent for media production","Traffic Score":3,"Competition Score":1,"Potential Score":4},{"Category":"Business & Professional","Niche":"Virtual Reality Developers","Traffic Potential":"Medium","Competition":"Low","Notes":"Specialized tech skill with growing demand","Traffic Score":2,"Competition Score":2,"Potential Score":4},{"Category":"Travel & Tourism","Niche":"Glamping Sites","Traffic Potential":"High","Competition":"Medium","Notes":"Luxury camping trend with dedicated searchers","Traffic Score":3,"Competition Score":1,"Potential Score":4},{"Category":"Travel & Tourism","Niche":"Dark Sky Destinations","Traffic Potential":"Medium","Competition":"Low","Notes":"Astrotourism locations for stargazing","Traffic Score":2,"Competition Score":2,"Potential Score":4},{"Category":"Education & Learning","Niche":"Woodworking Workshops","Traffic Potential":"Medium","Competition":"Low","Notes":"Hands-on skill with dedicated learners","Traffic Score":2,"Competition Score":2,"Potential Score":4},{"Category":"Home & Lifestyle","Niche":"Japanese Garden Designers","Traffic Potential":"Medium","Competition":"Low","Notes":"Specialized landscaping with high-value clients","Traffic Score":2,"Competition Score":2,"Potential Score":4},{"Category":"Travel & Tourism","Niche":"Accessible Travel Destinations","Traffic Potential":"Medium","Competition":"Low","Notes":"Underserved market with specific needs","Traffic Score":2,"Competition Score":2,"Potential Score":4},{"Category":"Travel & Tourism","Niche":"Pet-Friendly Vacation Rentals","Traffic Potential":"High","Competition":"Medium","Notes":"Specific need for travelers with pets","Traffic Score":3,"Competition Score":1,"Potential Score":4},{"Category":"Travel & Tourism","Niche":"Treehouse Accommodations","Traffic Potential":"Medium","Competition":"Low","Notes":"Unique lodging with Instagram appeal","Traffic Score":2,"Competition Score":2,"Potential Score":4},{"Category":"Arts & Culture","Niche":"Independent Bookstores","Traffic Potential":"High","Competition":"Medium","Notes":"Local businesses with loyal customers","Traffic Score":3,"Competition Score":1,"Potential Score":4},{"Category":"Arts & Culture","Niche":"Public Art Installations","Traffic Potential":"Medium","Competition":"Low","Notes":"Tourist attraction and local interest","Traffic Score":2,"Competition Score":2,"Potential Score":4},{"Category":"Arts & Culture","Niche":"Vinyl Record Stores","Traffic Potential":"High","Competition":"Medium","Notes":"Resurgent hobby with collector appeal","Traffic Score":3,"Competition Score":1,"Potential Score":4},{"Category":"Arts & Culture","Niche":"Letterpress Printers","Traffic Potential":"Medium","Competition":"Low","Notes":"Artisanal craft with dedicated following","Traffic Score":2,"Competition Score":2,"Potential Score":4},{"Category":"Arts & Culture","Niche":"Indie Movie Theaters","Traffic Potential":"Medium","Competition":"Low","Notes":"Local venues with dedicated film buffs","Traffic Score":2,"Competition Score":2,"Potential Score":4},{"Category":"Technology","Niche":"Repair Cafes","Traffic Potential":"Medium","Competition":"Low","Notes":"Sustainability movement with local focus","Traffic Score":2,"Competition Score":2,"Potential Score":4},{"Category":"Technology","Niche":"3D Printing Services","Traffic Potential":"High","Competition":"Medium","Notes":"Specialized manufacturing with diverse applications","Traffic Score":3,"Competition Score":1,"Potential Score":4},{"Category":"Technology","Niche":"Custom Mechanical Keyboard Builders","Traffic Potential":"Medium","Competition":"Low","Notes":"Passionate niche with high-value products","Traffic Score":2,"Competition Score":2,"Potential Score":4},{"Category":"Technology","Niche":"E-Waste Recycling Centers","Traffic Potential":"Medium","Competition":"Low","Notes":"Growing environmental concern","Traffic Score":2,"Competition Score":2,"Potential Score":4},{"Category":"Specialized Retail","Niche":"Specialty Hot Sauce Shops","Traffic Potential":"Medium","Competition":"Low","Notes":"Collector appeal with gift potential","Traffic Score":2,"Competition Score":2,"Potential Score":4},{"Category":"Specialized Retail","Niche":"Artisanal Candle Makers","Traffic Potential":"High","Competition":"Medium","Notes":"Home decor item with sensory appeal","Traffic Score":3,"Competition Score":1,"Potential Score":4},{"Category":"Specialized Retail","Niche":"Vintage Watch Dealers","Traffic Potential":"High","Competition":"Medium","Notes":"Luxury collectibles with investment appeal","Traffic Score":3,"Competition Score":1,"Potential Score":4},{"Category":"Specialized Retail","Niche":"Specialty Plant Nurseries","Traffic Potential":"High","Competition":"Medium","Notes":"Gardening niches like rare tropicals or native plants","Traffic Score":3,"Competition Score":1,"Potential Score":4}];
+        
+        // Populate table
+        function populateTable(data) {
+            const tableBody = document.querySelector('#niches-table tbody');
+            tableBody.innerHTML = '';
+            
+            data.forEach(niche => {
+                const row = document.createElement('tr');
+                row.className = `score-${niche['Potential Score']}`;
+                
+                row.innerHTML = `
+                    <td>${niche.Category}</td>
+                    <td>${niche.Niche}</td>
+                    <td>${niche['Traffic Potential']}</td>
+                    <td>${niche.Competition}</td>
+                    <td>${niche['Potential Score']}</td>
+                    <td>${niche.Notes}</td>
+                `;
+                
+                tableBody.appendChild(row);
+            });
+        }
+        
+        // Populate category filter
+        function populateFilters() {
+            const categories = [...new Set(nichesData.map(niche => niche.Category))];
+            const categoryFilter = document.getElementById('category-filter');
+            
+            categories.forEach(category => {
+                const option = document.createElement('option');
+                option.value = category;
+                option.textContent = category;
+                categoryFilter.appendChild(option);
+            });
+        }
+        
+        // Populate top niches list
+        function populateTopNiches() {
+            const topNichesList = document.getElementById('top-niches');
+            const topNiches = [...nichesData]
+                .sort((a, b) => b['Potential Score'] - a['Potential Score'])
+                .slice(0, 10);
+            
+            topNiches.forEach(niche => {
+                const li = document.createElement('li');
+                li.innerHTML = `<strong>${niche.Niche}</strong> (${niche.Category}) - 
+                                Traffic: ${niche['Traffic Potential']}, 
+                                Competition: ${niche.Competition}, 
+                                Score: ${niche['Potential Score']}`;
+                topNichesList.appendChild(li);
+            });
+        }
+        
+        // Filter table
+        function filterTable() {
+            const categoryFilter = document.getElementById('category-filter').value;
+            const trafficFilter = document.getElementById('traffic-filter').value;
+            const competitionFilter = document.getElementById('competition-filter').value;
+            const searchTerm = document.getElementById('search').value.toLowerCase();
+            
+            const filteredData = nichesData.filter(niche => {
+                return (categoryFilter === 'all' || niche.Category === categoryFilter) &&
+                       (trafficFilter === 'all' || niche['Traffic Potential'] === trafficFilter) &&
+                       (competitionFilter === 'all' || niche.Competition === competitionFilter) &&
+                       (searchTerm === '' || 
+                        niche.Niche.toLowerCase().includes(searchTerm) || 
+                        niche.Category.toLowerCase().includes(searchTerm) ||
+                        niche.Notes.toLowerCase().includes(searchTerm));
+            });
+            
+            populateTable(filteredData);
+        }
+        
+        // Sort table
+        function sortTable(columnIndex) {
+            const table = document.getElementById('niches-table');
+            const headers = table.querySelectorAll('th');
+            const columnName = headers[columnIndex].textContent;
+            
+            // Toggle sort direction
+            const currentDirection = headers[columnIndex].getAttribute('data-sort') || 'asc';
+            const newDirection = currentDirection === 'asc' ? 'desc' : 'asc';
+            
+            // Reset all headers
+            headers.forEach(header => header.removeAttribute('data-sort'));
+            
+            // Set new sort direction
+            headers[columnIndex].setAttribute('data-sort', newDirection);
+            
+            // Sort data
+            const sortedData = [...nichesData].sort((a, b) => {
+                let valueA, valueB;
+                
+                // Handle special case for Potential Score (numeric)
+                if (columnName === 'Potential Score') {
+                    valueA = parseFloat(a[columnName]);
+                    valueB = parseFloat(b[columnName]);
+                } else {
+                    valueA = a[columnName];
+                    valueB = b[columnName];
+                }
+                
+                if (valueA < valueB) return newDirection === 'asc' ? -1 : 1;
+                if (valueA > valueB) return newDirection === 'asc' ? 1 : -1;
+                return 0;
+            });
+            
+            populateTable(sortedData);
+        }
+        
+        // Event listeners
+        document.getElementById('category-filter').addEventListener('change', filterTable);
+        document.getElementById('traffic-filter').addEventListener('change', filterTable);
+        document.getElementById('competition-filter').addEventListener('change', filterTable);
+        document.getElementById('search').addEventListener('input', filterTable);
+        document.getElementById('reset-filters').addEventListener('click', () => {
+            document.getElementById('category-filter').value = 'all';
+            document.getElementById('traffic-filter').value = 'all';
+            document.getElementById('competition-filter').value = 'all';
+            document.getElementById('search').value = '';
+            filterTable();
+        });
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            populateTable(nichesData);
+            populateFilters();
+            populateTopNiches();
+        });
+    </script>
+</body>
+</html>
