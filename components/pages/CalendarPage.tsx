@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { addMonths, subMonths, startOfMonth, endOfMonth } from 'date-fns';
+import { startOfMonth, endOfMonth } from 'date-fns';
 import { useRotationData } from '@/hooks/useRotationData';
 import { 
   RotationCalendar, 
@@ -12,14 +12,12 @@ import {
 
 export function CalendarPage() {
   const { 
-    schedule, 
     isLoading, 
-    getRotationDaysForRange,
-    getCurrentDayInfo
+    getRotationDaysForRange
   } = useRotationData();
   
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
-  const [calendarDate, setCalendarDate] = useState(new Date());
+  const [calendarDate] = useState(new Date());
 
   // Generate rotation days for the current calendar month
   const monthStart = startOfMonth(calendarDate);

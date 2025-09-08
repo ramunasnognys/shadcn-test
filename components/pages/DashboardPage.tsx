@@ -1,7 +1,6 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { addMonths, subMonths } from 'date-fns';
 import { useRotationData } from '@/hooks/useRotationData';
 import { 
   StatusCards, 
@@ -15,7 +14,6 @@ export function DashboardPage() {
     schedule, 
     stats, 
     isLoading, 
-    getRotationDaysForRange, 
     getUpcomingRotationPeriods 
   } = useRotationData();
 

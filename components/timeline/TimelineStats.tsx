@@ -4,14 +4,12 @@ import { motion } from 'framer-motion';
 import { 
   TrendingUp, 
   Calendar,
-  Clock,
   Target,
   BarChart3,
   Activity
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { RotationPeriod, RotationStats } from '@/lib/types';
-import { differenceInDays, subDays, format } from 'date-fns';
 
 interface TimelineStatsProps {
   periods: RotationPeriod[];

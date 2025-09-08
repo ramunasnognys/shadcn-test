@@ -183,7 +183,7 @@ export function AppSettingsComponent({
                               <Label className="text-base font-medium">
                                 {setting.label}
                               </Label>
-                              {setting.disabled && (
+                              {'disabled' in setting && setting.disabled && (
                                 <Badge variant="secondary" className="text-xs">
                                   Soon
                                 </Badge>
@@ -202,7 +202,7 @@ export function AppSettingsComponent({
                               onCheckedChange={(value) => 
                                 onSettingChange(setting.key, value as AppSettings[typeof setting.key])
                               }
-                              disabled={isLoading || setting.disabled}
+                              disabled={isLoading || ('disabled' in setting && setting.disabled)}
                             />
                           ) : setting.type === 'select' ? (
                             <Select
@@ -213,13 +213,13 @@ export function AppSettingsComponent({
                                   : value;
                                 onSettingChange(setting.key, parsedValue as AppSettings[typeof setting.key]);
                               }}
-                              disabled={isLoading || setting.disabled}
+                              disabled={isLoading || ('disabled' in setting && setting.disabled)}
                             >
                               <SelectTrigger className="w-[180px]">
                                 <SelectValue />
                               </SelectTrigger>
                               <SelectContent>
-                                {setting.options?.map((option) => (
+                                {'options' in setting && setting.options?.map((option) => (
                                   <SelectItem 
                                     key={String(option.value)} 
                                     value={String(option.value)}

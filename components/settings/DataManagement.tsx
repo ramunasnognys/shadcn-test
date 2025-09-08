@@ -75,7 +75,7 @@ export function DataManagement({ onDataChange }: DataManagementProps) {
       URL.revokeObjectURL(url);
       
       showMessage('success', 'Data exported successfully!');
-    } catch (error) {
+    } catch {
       showMessage('error', 'Failed to export data. Please try again.');
     } finally {
       setIsLoading(false);
@@ -100,7 +100,7 @@ export function DataManagement({ onDataChange }: DataManagementProps) {
         } else {
           showMessage('error', result.error || 'Failed to import data.');
         }
-      } catch (error) {
+      } catch {
         showMessage('error', 'Invalid file format. Please select a valid backup file.');
       } finally {
         setIsLoading(false);
@@ -129,7 +129,7 @@ export function DataManagement({ onDataChange }: DataManagementProps) {
       } else {
         showMessage('error', 'Failed to create backup.');
       }
-    } catch (error) {
+    } catch {
       showMessage('error', 'Failed to create backup.');
     } finally {
       setIsLoading(false);
@@ -146,7 +146,7 @@ export function DataManagement({ onDataChange }: DataManagementProps) {
       } else {
         showMessage('error', 'Failed to restore backup.');
       }
-    } catch (error) {
+    } catch {
       showMessage('error', 'Failed to restore backup.');
     } finally {
       setIsLoading(false);
@@ -164,7 +164,7 @@ export function DataManagement({ onDataChange }: DataManagementProps) {
         } else {
           showMessage('error', 'Failed to delete backup.');
         }
-      } catch (error) {
+      } catch {
         showMessage('error', 'Failed to delete backup.');
       } finally {
         setIsLoading(false);
@@ -183,7 +183,7 @@ export function DataManagement({ onDataChange }: DataManagementProps) {
         } else {
           showMessage('error', 'Failed to clear data.');
         }
-      } catch (error) {
+      } catch {
         showMessage('error', 'Failed to clear data.');
       } finally {
         setIsLoading(false);

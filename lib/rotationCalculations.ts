@@ -4,7 +4,6 @@ import {
   startOfDay, 
   isToday,
   format,
-  isSameDay,
   isAfter,
   isBefore
 } from 'date-fns';
@@ -213,7 +212,6 @@ export function getUpcomingPeriods(
   fromDate: Date = new Date()
 ): RotationPeriod[] {
   const startDate = startOfDay(fromDate);
-  const cycleDuration = schedule.pattern.daysOn + schedule.pattern.daysOff;
   
   // Generate enough days to cover the requested periods
   const estimatedDays = count * Math.max(schedule.pattern.daysOn, schedule.pattern.daysOff);

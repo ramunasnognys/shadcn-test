@@ -6,13 +6,12 @@ import {
   Home, 
   Calendar, 
   Clock, 
-  TrendingUp,
-  MapPin
+  TrendingUp
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { RotationStats } from '@/lib/types';
-import { format, addDays } from 'date-fns';
+import { format } from 'date-fns';
 
 interface StatusCardsProps {
   stats: RotationStats | null;

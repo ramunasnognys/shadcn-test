@@ -2,16 +2,14 @@
 
 import { motion } from 'framer-motion';
 import { 
-  TrendingUp, 
   Calendar,
   Target,
-  BarChart3,
-  Clock
+  BarChart3
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { RotationStats, RotationSchedule } from '@/lib/types';
 import { calculateRotationEfficiency } from '@/lib/rotationCalculations';
-import { format, differenceInDays } from 'date-fns';
+import { format } from 'date-fns';
 
 interface QuickStatsProps {
   stats: RotationStats | null;
@@ -58,7 +56,6 @@ export function QuickStats({ stats, schedule, isLoading }: QuickStatsProps) {
   }
 
   const efficiency = calculateRotationEfficiency(schedule.pattern);
-  const scheduleAge = differenceInDays(new Date(), schedule.createdAt);
   
   const statisticsData = [
     {

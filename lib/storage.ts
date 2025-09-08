@@ -37,7 +37,7 @@ function safeStorageOperation<T>(
 /**
  * Serialize date objects for storage
  */
-function serializeForStorage(obj: any): any {
+function serializeForStorage(obj: unknown): string {
   return JSON.stringify(obj, (key, value) => {
     if (value instanceof Date) {
       return { __type: 'Date', value: value.toISOString() };
@@ -49,7 +49,7 @@ function serializeForStorage(obj: any): any {
 /**
  * Deserialize date objects from storage
  */
-function deserializeFromStorage(json: string): any {
+function deserializeFromStorage(json: string): unknown {
   return JSON.parse(json, (key, value) => {
     if (value && typeof value === 'object' && value.__type === 'Date') {
       return new Date(value.value);
